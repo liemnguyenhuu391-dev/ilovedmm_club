@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Don Maths Master - CLB Toán Học</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: #0f172a; color: #f8fafc; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+
+        .page-container { width: 90%; max-width: 1000px; position: relative; }
+
+        /* Quản lý các tầng (Pages) */
+        .layer { display: none; padding: 40px; border-radius: 20px; text-align: center; }
+        .layer.active { display: block; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { color: #38bdf8; font-size: 36px; margin-bottom: 20px; }
+        p.subtitle { color: #cbd5e1; font-size: 18px; margin-bottom: 30px; line-height: 1.6; }
+
+        /* Nút Bấm */
+        .btn-group { display: flex; gap: 20px; justify-content: center; margin-top: 20px; }
+        .btn { background: #38bdf8; color: #0f172a; padding: 12px 25px; font-size: 16px; font-weight: 600; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .btn:hover { background: #0284c7; color: #fff; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(56, 189, 248, 0.3); }
+        .btn-outline { background: transparent; color: #38bdf8; border: 2px solid #38bdf8; }
+        .btn-outline:hover { background: #38bdf8; color: #0f172a; }
+        .btn-back { position: absolute; top: 20px; left: 20px; background: transparent; color: #cbd5e1; border: 1px solid #334155; padding: 8px 15px; font-size: 14px; z-index: 10; cursor: pointer; }
+        .btn-back:hover { background: #334155; color: white; }
+
+        /* Tầng Hoạt Động */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; width: 100%; }
+        .gallery img { width: 100%; height: 200px; object-fit: cover; border-radius: 12px; border: 2px solid #1e293b; transition: 0.3s; cursor: pointer; }
+        .gallery img:hover { transform: scale(1.05); border-color: #38bdf8; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+
+        /* Tầng Chi Tiết Hoạt Động */
+        .detail-box { background: #1e293b; padding: 30px; border-radius: 16px; display: inline-block; width: 100%; max-width: 700px; }
+        .detail-box img { width: 100%; max-height: 400px; object-fit: cover; border-radius: 12px; margin-bottom: 20px; border: 2px solid #334155; }
+        .detail-box p { text-align: left; color: #cbd5e1; font-size: 16px; }
+
+        /* Tầng Form Đăng Ký */
+        .form-container { background: #1e293b; padding: 30px; border-radius: 16px; width: 100%; max-width: 450px; margin: 0 auto; }
+        .form-group { margin-bottom: 15px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 5px; color: #cbd5e1; font-weight: 600; }
+        .form-group input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: white; font-size: 15px; }
+        .form-group input:focus { outline: none; border-color: #38bdf8; }
+
+        /* Popup */
+        .popup { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #1e293b; color: #f8fafc; padding: 30px; border-radius: 15px; border: 2px solid #38bdf8; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.7); text-align: center; width: 90%; max-width: 400px; }
+        .popup.active { display: block; animation: popupIn 0.4s ease; }
+        @keyframes popupIn { from { opacity: 0; transform: translate(-50%, -60%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+        .popup-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 999; }
+        .popup-overlay.active { display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+
+        <div id="layer-home" class="layer active">
+            <h1>Chào mừng đến với Don Maths Master</h1>
+            <p class="subtitle">Khám phá vẻ đẹp của toán học, rèn luyện tư duy và kết nối đam mê.</p>
+            <div class="btn-group">
+                <button class="btn btn-outline" onclick="switchLayer('layer-activities')">Xem hoạt động</button>
+                <button class="btn" onclick="switchLayer('layer-register')">Đăng ký vào CLB</button>
+            </div>
+        </div>
+
+        <div id="layer-activities" class="layer">
+            <button class="btn btn-outline btn-back" onclick="switchLayer('layer-home')">⬅ Quay lại</button>
+            <h1>Hoạt Động</h1>
+            <p class="subtitle">Nhấn vào từng ảnh để xem chi tiết nhé!</p>
+            
+            <div class="gallery">
+                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80" 
+                     onclick="openDetail('Workshop Chuyên Đề', this.src, 'Các buổi workshop được tổ chức định kỳ nhằm giúp các bạn thành viên tiếp cận với những chuyên đề Toán học thú vị, rèn luyện kỹ năng giải đề và học hỏi những tư duy logic mới mẻ từ các anh chị đi trước.')" alt="Workshop Toán">
+                
+                <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=800&auto=format&fit=crop" 
+                     onclick="openDetail('Thảo Luận Nhóm Sôi Nổi', this.src, 'Môi trường sinh hoạt cởi mở, nơi mọi người tự do chia sẻ cách giải hay, tranh luận về những bài toán khó và cùng nhau tìm ra đáp án tối ưu nhất. Không ai bị bỏ lại phía sau!')" alt="Thảo luận nhóm">
+                
+                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=800&auto=format&fit=crop" 
+                     onclick="openDetail('Thi Đấu Giao Lưu', this.src, 'Những cuộc thi \u0022Đấu trường Toán học\u0022 nội bộ và giao lưu với các câu lạc bộ trường bạn là cơ hội tuyệt vời để các bạn cọ xát, rèn luyện tâm lý phòng thi và mang về những phần quà hấp dẫn.')" alt="Thi đấu Toán học">
+            </div>
+        </div>
+
+        <div id="layer-detail" class="layer">
+            <button class="btn btn-outline btn-back" onclick="switchLayer('layer-activities')">⬅ Quay lại danh sách</button>
+            <h1 id="detail-title">Tiêu đề hoạt động</h1>
+            
+            <div class="detail-box">
+                <img id="detail-img" src="" alt="Chi tiết hoạt động">
+                <p id="detail-desc">Nội dung chi tiết sẽ hiện ở đây...</p>
+            </div>
+        </div>
+
+        <div id="layer-register" class="layer">
+            <button class="btn btn-outline btn-back" onclick="switchLayer('layer-home')">⬅ Quay lại</button>
+            <h1>Gia Nhập CLB</h1>
+            <p class="subtitle">Điền thông tin bên dưới để trở thành một "Math Master" nhé!</p>
+            
+            <div class="form-container">
+                <form id="join-form" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label>Họ và Tên</label>
+                        <input type="text" placeholder="Vd: Nguyễn Văn A" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Năm sinh</label>
+                        <input type="number" placeholder="Vd: 2008" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Vd: master@math.com" required>
+                    </div>
+                    <button type="submit" class="btn btn-submit" style="width: 100%;">Nộp đơn đăng ký</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="popup-overlay" class="popup-overlay"></div>
+    <div id="popup-success" class="popup">
+        <h1>Thành Công!</h1>
+        <p>Đã gửi đơn thành công. Chúng mình sẽ liên hệ với bạn sớm nhất có thể!</p>
+        <button class="btn btn-submit" style="margin-top: 15px;" onclick="closePopup()">Đóng</button>
+    </div>
+
+    <script>
+        // Chuyển đổi giữa các tầng
+        function switchLayer(layerId) {
+            document.querySelectorAll('.layer').forEach(layer => layer.classList.remove('active'));
+            document.getElementById(layerId).classList.add('active');
+        }
+
+        // Mở chi tiết hoạt động khi click vào ảnh
+        function openDetail(title, imgUrl, description) {
+            document.getElementById('detail-title').innerText = title;
+            document.getElementById('detail-img').src = imgUrl;
+            document.getElementById('detail-desc').innerText = description;
+            
+            switchLayer('layer-detail'); // Chuyển sang tầng xem chi tiết
+        }
+
+        // Xử lý nộp form
+        function handleFormSubmit(event) {
+            event.preventDefault(); 
+            document.getElementById('popup-overlay').classList.add('active');
+            document.getElementById('popup-success').classList.add('active');
+            document.getElementById("join-form").reset(); 
+        }
+
+        // Đóng popup
+        function closePopup() {
+            document.getElementById('popup-overlay').classList.remove('active');
+            document.getElementById('popup-success').classList.remove('active');
+            switchLayer('layer-home'); 
+        }
+    </script>
+</body>
+</html>
